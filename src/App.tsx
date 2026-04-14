@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { motion, useInView } from 'framer-motion';
 import {
   Brain, Activity, TrendingUp, FileText, Monitor, Server,
-  Scan, BarChart3, ChevronDown,
+  Scan, BarChart3, ChevronDown, ShieldCheck,
   ExternalLink, ArrowRight, Sparkles, Shield, Code2,
 } from 'lucide-react';
+import ParticleBrain from './components/ParticleBrain';
 
 // ─── Animated Section Wrapper ───
 function Section({ children, className = '', id = '' }: { children: React.ReactNode; className?: string; id?: string }) {
@@ -119,7 +120,7 @@ export default function App() {
             <span className="text-lg font-bold text-white tracking-tight">MSTool-AI</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
-            {['features', 'technology', 'research', 'contact'].map((id) => (
+            {['features', 'technology', 'compliance', 'research', 'contact'].map((id) => (
               <a key={id} href={`#${id}`} className="text-sm text-gray-400 hover:text-white transition-colors">
                 {t(`nav.${id}`)}
               </a>
@@ -128,7 +129,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <LangSelector />
             <a
-              href="https://brain-mri-476110.web.app"
+              href="https://app.mstool-ai.com"
               target="_blank"
               rel="noopener"
               className="hidden sm:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 rounded-xl text-sm font-medium text-white transition-all"
@@ -142,11 +143,21 @@ export default function App() {
 
       {/* ─── Hero ─── */}
       <header className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Background gradient orbs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-blue-500/[0.07] rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-emerald-500/[0.05] rounded-full blur-[100px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/[0.03] rounded-full blur-[150px]" />
+        {/* Video background — real MRI brain imagery */}
+        <video
+          autoPlay loop muted playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ filter: 'brightness(0.3) saturate(1.2)' }}
+        >
+          <source src="/intro.mp4" type="video/mp4" />
+        </video>
+
+        {/* Dark overlay with blue tint */}
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-950/70 via-brand-950/50 to-brand-950" />
+
+        {/* Subtle network animation overlay */}
+        <div className="absolute inset-0 pointer-events-none" style={{ opacity: 0.4 }}>
+          <ParticleBrain />
         </div>
 
         {/* Grid pattern */}
@@ -160,7 +171,7 @@ export default function App() {
             transition={{ delay: 0.2 }}
             className="flex flex-wrap items-center justify-center gap-2 mb-8"
           >
-            {['magnims', 'hipaa', 'fhir', 'dicomweb', 'webauthn'].map((badge) => (
+            {['iec62304', 'qms', 'magnims', 'hipaa', 'fhir', 'dicomweb'].map((badge) => (
               <span key={badge} className="px-3 py-1 bg-white/[0.04] border border-white/[0.08] rounded-full text-[11px] text-gray-400 font-medium">
                 {t(`badges.${badge}`)}
               </span>
@@ -202,7 +213,7 @@ export default function App() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="https://brain-mri-476110.web.app"
+              href="https://app.mstool-ai.com"
               target="_blank"
               rel="noopener"
               className="px-8 py-3.5 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] rounded-xl text-white font-semibold flex items-center gap-2 transition-all"
@@ -260,11 +271,11 @@ export default function App() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
             {[
               { value: 84000, label: t('metrics.loc'), suffix: '+' },
-              { value: 70, label: t('metrics.endpoints'), suffix: '+' },
+              { value: 104, label: t('metrics.endpoints'), suffix: '' },
               { value: 33, label: t('metrics.structures'), suffix: '' },
-              { value: 3, label: t('metrics.languages'), suffix: '' },
+              { value: 33, label: t('metrics.regDocs'), suffix: '+' },
               { value: 35, label: t('metrics.tests'), suffix: '+' },
-              { value: 48, label: t('metrics.components'), suffix: '' },
+              { value: 97, label: t('metrics.compliance'), suffix: '%' },
             ].map((m, i) => (
               <div key={i} className="text-center p-5 bg-white/[0.02] border border-white/[0.06] rounded-2xl">
                 <div className="text-3xl font-bold gradient-text mb-1">
@@ -325,6 +336,84 @@ export default function App() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* ─── Compliance & QMS ─── */}
+      <Section id="compliance" className="py-24 px-6 bg-gradient-to-b from-transparent via-emerald-500/[0.03] to-transparent">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-xs font-medium mb-6">
+              <Shield className="w-3.5 h-3.5" />
+              IEC 62304 CLASS C — HIGHEST SAFETY CLASSIFICATION
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-4">{t('compliance.title')}</h2>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto">{t('compliance.subtitle')}</p>
+          </div>
+
+          <p className="text-center text-gray-500 max-w-3xl mx-auto mb-12 text-sm leading-relaxed">
+            {t('compliance.desc')}
+          </p>
+
+          {/* Live Scores */}
+          <div className="mb-12">
+            <h3 className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6">{t('compliance.scores')}</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+              {[
+                { label: t('compliance.iec'), score: 97.1, color: 'from-blue-500 to-blue-400' },
+                { label: t('compliance.iso'), score: 96.3, color: 'from-purple-500 to-purple-400' },
+                { label: t('compliance.cyber'), score: 93.9, color: 'from-emerald-500 to-emerald-400' },
+                { label: t('compliance.cemark'), score: 96.6, color: 'from-amber-500 to-amber-400' },
+              ].map((s) => (
+                <div key={s.label} className="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl text-center">
+                  <div className={`text-3xl font-bold bg-gradient-to-r ${s.color} bg-clip-text text-transparent`}>
+                    {s.score}%
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1 font-medium">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* QMS Features */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+            <FeatureCard icon={<ShieldCheck className="w-5 h-5" />} title={t('compliance.feat1.title')} desc={t('compliance.feat1.desc')} highlight />
+            <FeatureCard icon={<Sparkles className="w-5 h-5" />} title={t('compliance.feat2.title')} desc={t('compliance.feat2.desc')} />
+            <FeatureCard icon={<Activity className="w-5 h-5" />} title={t('compliance.feat3.title')} desc={t('compliance.feat3.desc')} />
+            <FeatureCard icon={<Shield className="w-5 h-5" />} title={t('compliance.feat4.title')} desc={t('compliance.feat4.desc')} />
+          </div>
+
+          {/* Standards */}
+          <div className="max-w-3xl mx-auto">
+            <h3 className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6">{t('compliance.standards')}</h3>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {[
+                'IEC 62304:2006+A1:2015',
+                'ISO 13485:2016',
+                'ISO 14971:2019',
+                'IEC 81001-5-1:2021',
+                'EU MDR 2017/745',
+                'EU AI Act 2024/1689',
+              ].map((std) => (
+                <span key={std} className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-xl text-xs text-gray-400 font-mono">
+                  {std}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* QMS CTA */}
+          <div className="text-center mt-10">
+            <a
+              href="https://mstool-ai-qms.web.app"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 rounded-xl text-emerald-400 font-medium text-sm transition-all"
+            >
+              {t('compliance.qmsLink')}
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </Section>
@@ -392,8 +481,11 @@ export default function App() {
               <a href="https://github.com/nicolasbonilla/medical-imaging-viewer" target="_blank" rel="noopener" className="flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors">
                 <Code2 className="w-3.5 h-3.5" /> {t('footer.github')}
               </a>
-              <a href="https://brain-mri-476110.web.app" target="_blank" rel="noopener" className="flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors">
+              <a href="https://app.mstool-ai.com" target="_blank" rel="noopener" className="flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors">
                 <ExternalLink className="w-3.5 h-3.5" /> {t('footer.live')}
+              </a>
+              <a href="https://mstool-ai-qms.web.app" target="_blank" rel="noopener" className="flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors">
+                <ShieldCheck className="w-3.5 h-3.5" /> {t('footer.qms')}
               </a>
             </div>
           </div>
@@ -406,7 +498,7 @@ export default function App() {
           </div>
         </div>
         <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/[0.04] text-center">
-          <p className="text-xs text-gray-600">&copy; {new Date().getFullYear()} MSTool-AI. Built with React, FastAPI, NiiVue, Claude API.</p>
+          <p className="text-xs text-gray-600">&copy; {new Date().getFullYear()} MSTool-AI. IEC 62304 Class C | AI-Powered QMS | Built with React, FastAPI, NiiVue, Claude API.</p>
         </div>
       </footer>
     </div>

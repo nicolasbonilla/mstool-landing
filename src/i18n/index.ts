@@ -4,7 +4,7 @@ import { initReactI18next } from 'react-i18next';
 const resources = {
   en: {
     translation: {
-      nav: { features: 'Features', technology: 'Technology', research: 'Research', contact: 'Contact', demo: 'Request Demo' },
+      nav: { features: 'Features', technology: 'Technology', compliance: 'Compliance', research: 'Research', contact: 'Contact', demo: 'Request Demo' },
       hero: {
         title: 'AI-Powered Multiple Sclerosis MRI Analysis',
         subtitle: 'Cloud-native platform for lesion segmentation, longitudinal tracking, brain volumetry, and clinical reporting — aligned with MAGNIMS 2024 and McDonald 2024 criteria.',
@@ -14,7 +14,8 @@ const resources = {
       badges: {
         magnims: 'MAGNIMS 2024 Compliant',
         hipaa: 'HIPAA Compliant',
-        webauthn: 'WebAuthn / Passkeys',
+        iec62304: 'IEC 62304 Class C',
+        qms: 'AI-Powered QMS',
         fhir: 'HL7 FHIR R4',
         dicomweb: 'DICOMweb PACS',
       },
@@ -41,13 +42,29 @@ const resources = {
         loc: 'Lines of Code',
         endpoints: 'API Endpoints',
         structures: 'Brain Structures',
-        languages: 'Languages',
+        regDocs: 'Regulatory Documents',
         tests: 'Automated Tests',
-        components: 'UI Components',
+        compliance: 'CE Mark Readiness',
       },
       tech: {
         title: 'Technology Stack',
         subtitle: 'Built with production-grade open-source technologies',
+      },
+      compliance: {
+        title: 'AI-Powered Quality Management System',
+        subtitle: 'Continuous regulatory compliance automation — the first QMS that reads and understands the actual source code',
+        desc: 'MSTool-AI is classified as IEC 62304 Class C (highest safety class), meaning a software failure could result in death or serious injury. To meet CE Marking requirements, every line of code is continuously monitored by our AI-powered QMS platform.',
+        qmsLink: 'Open QMS Platform',
+        scores: 'Live Compliance Scores',
+        iec: 'IEC 62304',
+        iso: 'ISO 13485',
+        cyber: 'Cybersecurity',
+        cemark: 'CE Mark Ready',
+        feat1: { title: 'Automated Audit Simulation', desc: '20 IEC 62304 clauses checked against real repository evidence. AI generates prioritized remediation plans with effort estimates.' },
+        feat2: { title: 'AI CAPA Generation', desc: 'Claude Sonnet 4 performs 5 Whys root cause analysis, generates corrective and preventive actions, and recommends regulatory forms to create.' },
+        feat3: { title: 'Traceability Graph', desc: '242 nodes showing requirements → architecture → code → tests → risk controls. Automatic orphan detection for audit readiness.' },
+        feat4: { title: 'SOUP & CVE Monitoring', desc: 'Real-time dependency scanning via NVD API. Safety classification per IEC 62304 (Class A/B/C). Automated vulnerability assessment.' },
+        standards: 'Standards Enforced',
       },
       research: {
         title: 'Scientific Foundation',
@@ -61,11 +78,12 @@ const resources = {
       },
       footer: {
         tagline: 'AI-Powered Multiple Sclerosis MRI Analysis Platform',
-        disclaimer: 'MSTool-AI is a research tool. Not FDA cleared or CE marked. All clinical decisions require physician review.',
+        disclaimer: 'MSTool-AI is an IEC 62304 Class C medical device software under development. Regulatory compliance managed by AI-powered QMS. All clinical decisions require physician review.',
         links: 'Quick Links',
         docs: 'Documentation',
         github: 'GitHub',
         live: 'Live Application',
+        qms: 'QMS Platform',
         legal: 'Legal',
         privacy: 'Privacy Policy',
         terms: 'Terms of Use',

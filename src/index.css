@@ -22,7 +22,8 @@
 
 @layer utilities {
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400;
+    filter: drop-shadow(0 0 30px rgba(99, 179, 237, 0.15));
   }
 
   .gradient-border {
